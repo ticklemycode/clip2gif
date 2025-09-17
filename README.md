@@ -27,6 +27,15 @@ The following will create a smaller file size version of the original file and c
   clip2gif /folder/sample.mp4 -s 2.5
 ```
 
+### Target GIF Size
+You can specify a target GIF size in MB and the tool will iteratively compress the GIF to reach that size:
+
+```bash
+  clip2gif /folder/sample.mp4 -t 2
+```
+
+This will create a GIF that's approximately 2MB (within 0.1MB tolerance). The tool uses up to 10 attempts, adjusting settings like FPS and scale to achieve the target GIF size. The intermediate MP4 compression remains unchanged.
+
 ## Options
 
 | option                  | description                                                                                                   |
@@ -38,6 +47,7 @@ The following will create a smaller file size version of the original file and c
 | -e, --saveClip          | Save compressed version of the orginal source.                                                                |
 | -y, --clipOnly          | Create the compressed clip only, GIF will NOT be created.                                                     |
 | -p, --protect           | Protect will prevent existing files from being overwritten. By default files ARE overwritten.                 |
+| -t, --targetSize number | Target GIF size in MB. Tool will iteratively compress the GIF to reach this size.                              |
 
 ## Notes
 Keep your clips as sort as possible, animated GIF aren't suppose to be long.
